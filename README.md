@@ -8,8 +8,6 @@ needed for the controls it offers.
 > or Signify. "WiZ" is their trademark. Use it only with lamps you own or have
 > permission to control.
 
-The interface is in Turkish.
-
 ## Features
 
 - Find lamps on the local network and control one or several at once

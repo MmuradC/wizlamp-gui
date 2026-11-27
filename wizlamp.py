@@ -145,7 +145,7 @@ def _scan_into_cache():
         with _lock:
             _cache["devices"], _cache["at"] = out, time.time()
     except Exception as e:
-        sys.stderr.write("scan hata: %s\n" % e)
+        sys.stderr.write("scan error: %s\n" % e)
         with _lock:
             _cache["at"] = time.time()
     finally:
@@ -205,7 +205,7 @@ def states(ips):
 def apply(ips, params):
     p = {k: v for k, v in (params or {}).items() if k in PILOT_KEYS and v is not None}
     if not p:
-        return {"error": "bos parametre"}
+        return {"error": "empty parameters"}
     out = {}
     for ip in ips:
         q = dict(p)
@@ -229,7 +229,7 @@ def device_info(ip):
 
 def cfg_write(ip, method, params):
     if method not in CFG_METHODS:
-        return {"error": "method izinli degil"}
+        return {"error": "method not allowed"}
     r = udp(ip, method, params or {})
     return {"ok": bool(r and (r.get("result") or {}).get("success") is not False), "raw": r}
 
@@ -244,7 +244,7 @@ def scheduler_loop():
             stamp = now.strftime("%Y-%m-%d %H:%M")
             if stamp != last:
                 last = stamp
-                hhmm, wd = now.strftime("%H:%M"), (now.weekday() + 1) % 7
+                hhmm, wd = now.strftime("%H:%M"), now.weekday()  # 0 = Monday, as in the page
                 for s in SCHEDULES:
                     if not s.get("enabled", True) or s.get("at") != hhmm:
                         continue
@@ -302,7 +302,7 @@ class H(BaseHTTPRequestHandler):
                 extra = [("Set-Cookie", "wiz=%s; Path=/; Max-Age=31536000; HttpOnly;%s SameSite=Lax" % (TOKEN, secure))]
             return self._send(200, PAGE, "text/html; charset=utf-8", extra=extra)
         if not self._auth_token():
-            return self._send(401, {"error": "token gerekli", "hint": "/?t=<token>"})
+            return self._send(401, {"error": "token required", "hint": "/?t=<token>"})
         if path == "/api/devices":
             return self._send(200, {"devices": list(devices().values()),
                                     "scenes": SCENES, "dynamic": sorted(DYNAMIC)})
@@ -317,12 +317,12 @@ class H(BaseHTTPRequestHandler):
         if path == "/api/rescan":
             devices(force=True)
             return self._send(200, {"devices": list(devices().values())})
-        return self._send(404, {"error": "yok"})
+        return self._send(404, {"error": "not found"})
 
     def do_POST(self):
         path = urlparse(self.path).path
         if not self._auth_token():
-            return self._send(401, {"error": "token gerekli"})
+            return self._send(401, {"error": "token required"})
         try:
             n = int(self.headers.get("Content-Length") or 0)
             body = json.loads(self.rfile.read(n) or b"{}")
@@ -344,7 +344,7 @@ class H(BaseHTTPRequestHandler):
             SCHEDULES = body.get("schedules") or []
             _save(SCHED_FILE, SCHEDULES)
             return self._send(200, {"schedules": SCHEDULES})
-        return self._send(404, {"error": "yok"})
+        return self._send(404, {"error": "not found"})
 
 
 def _bind_hosts():
@@ -366,7 +366,7 @@ def _bind_hosts():
 
 def main():
     dv = devices(force=True)
-    print("bulunan ampuller: %s" % (", ".join(dv) or "YOK"), file=sys.stderr)
+    print("lamps found: %s" % (", ".join(dv) or "none"), file=sys.stderr)
     threading.Thread(target=scheduler_loop, daemon=True).start()
     hosts = _bind_hosts()
     servers = []
@@ -374,11 +374,11 @@ def main():
         try:
             srv = ThreadingHTTPServer((h, PORT), H)
         except OSError as e:
-            print("bind %s:%d basarisiz: %s" % (h, PORT, e), file=sys.stderr)
+            print("could not bind %s:%d: %s" % (h, PORT, e), file=sys.stderr)
             continue
         servers.append(srv)
         threading.Thread(target=srv.serve_forever, daemon=True).start()
-    print("dinlenen: %s  token=%s" % (", ".join("%s:%d" % (h, PORT) for h in hosts), TOKEN), file=sys.stderr)
+    print("listening on: %s  token=%s" % (", ".join("%s:%d" % (h, PORT) for h in hosts), TOKEN), file=sys.stderr)
     while True:
         time.sleep(3600)
 

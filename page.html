@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
@@ -195,37 +195,37 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 <header class="appbar">
   <h1><span class="status" id="up"></span><span id="name">WiZ</span></h1>
   <span class="sub" id="iplabel" style="margin-left:auto"></span>
-  <button class="icon-btn" id="rescan" title="Yenile">
+  <button class="icon-btn" id="rescan" title="Refresh">
     <svg viewBox="0 0 24 24"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35Z"/></svg>
   </button>
 </header>
 
 <div class="card flat"><div class="chips" id="chips"></div></div>
 
-<!-- ============ KONTROL ============ -->
+<!-- ============ CONTROL ============ -->
 <div id="t-control">
   <div class="card">
     <div class="hero">
       <div class="ring" id="ring"><div class="bulb" id="bulb"><svg viewBox="0 0 24 24" width="34" height="34"><path fill="currentColor" d="M9 21h6v-1H9v1Zm3-19a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2Z"/></svg></div></div>
       <div class="hero-info">
-        <div class="hero-state" id="heroState">Kapalı</div>
+        <div class="hero-state" id="heroState">Off</div>
         <div class="hero-meta" id="heroMeta">—</div>
         <div class="hero-actions">
-          <button class="btn tonal" id="off">Kapat</button>
-          <button class="btn filled" id="on">Aç</button>
+          <button class="btn tonal" id="off">Turn off</button>
+          <button class="btn filled" id="on">Turn on</button>
         </div>
       </div>
     </div>
   </div>
 
   <div class="card">
-    <label class="field">Parlaklık <span class="v" id="dimv">–</span></label>
+    <label class="field">Brightness <span class="v" id="dimv">–</span></label>
     <input type="range" id="dim" min="10" max="100" step="1" value="100">
-    <label class="field">Renk sıcaklığı <span class="v" id="tempv">–</span></label>
+    <label class="field">Colour temperature <span class="v" id="tempv">–</span></label>
     <input type="range" id="temp" min="2200" max="6500" step="100" value="4000">
-    <label class="field">Renk</label>
+    <label class="field">Colour</label>
     <input type="color" id="rgb" value="#ffcc80">
-    <label class="field">Beyaz kanallar (c / w) <span class="v" id="cwv">–</span></label>
+    <label class="field">White channels (c / w) <span class="v" id="cwv">–</span></label>
     <div class="row">
       <input type="range" id="c" min="0" max="255" value="0">
       <input type="range" id="w" min="0" max="255" value="0">
@@ -233,74 +233,74 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
   </div>
 
   <div class="card">
-    <p class="card-title">Favoriler</p>
+    <p class="card-title">Favourites</p>
     <div class="grid" id="favs"></div>
-    <div class="empty" id="favsEmpty">Favori yok</div>
+    <div class="empty" id="favsEmpty">No favourites</div>
   </div>
 </div>
 
-<!-- ============ SAHNE ============ -->
+<!-- ============ SCENES ============ -->
 <div id="t-scene" class="hidden">
   <div class="card">
-    <p class="card-title">Sahneler</p>
+    <p class="card-title">Scenes</p>
     <div class="grid" id="scenes"></div>
   </div>
   <div class="card">
-    <label class="field">Dinamik hız <span class="v" id="speedv">–</span></label>
+    <label class="field">Dynamic speed <span class="v" id="speedv">–</span></label>
     <input type="range" id="speed" min="10" max="200" step="10" value="100">
-    <p class="hint">Hız yalnızca dinamik sahnelerde (Ocean, Party, Pulse…) etkili.</p>
+    <p class="hint">Speed only affects dynamic scenes (Ocean, Party, Pulse…).</p>
   </div>
 </div>
 
-<!-- ============ ZAMANLA ============ -->
+<!-- ============ SCHEDULE ============ -->
 <div id="t-sched" class="hidden">
   <div class="card">
-    <p class="card-title">Yeni zamanlama</p>
+    <p class="card-title">New schedule</p>
     <div class="row">
       <input type="time" id="s-at" value="07:00">
       <select id="s-act">
-        <option value="on">Aç (100)</option>
-        <option value="wake">Yumuşak uyanış</option>
-        <option value="off">Kapat</option>
-        <option value="night">Gece modu</option>
+        <option value="on">On (100)</option>
+        <option value="wake">Gentle wake-up</option>
+        <option value="off">Off</option>
+        <option value="night">Night mode</option>
         <option value="scene11">Warm white</option>
         <option value="scene4">Party</option>
       </select>
     </div>
-    <label class="field">Günler <span class="v" id="daysv">her gün</span></label>
+    <label class="field">Days <span class="v" id="daysv">every day</span></label>
     <div class="row" id="days" style="gap:6px;flex-wrap:wrap"></div>
-    <button class="btn filled full" id="s-add" style="margin-top:16px">Zamanlama ekle</button>
-    <p class="hint">Zamanlayıcı sunucuda çalışır; ampulde dahili saat yok.</p>
+    <button class="btn filled full" id="s-add" style="margin-top:16px">Add schedule</button>
+    <p class="hint">Schedules run on the server; the lamp has no built-in clock.</p>
   </div>
   <div class="card">
-    <p class="card-title">Kayıtlı</p>
+    <p class="card-title">Saved</p>
     <div class="list" id="schlist"></div>
   </div>
 </div>
 
-<!-- ============ BİLGİ ============ -->
+<!-- ============ INFO ============ -->
 <div id="t-info" class="hidden">
   <div class="card">
-    <p class="card-title">Cihaz</p>
+    <p class="card-title">Device</p>
     <div class="kv" id="infotab"></div>
   </div>
   <div class="card">
-    <p class="card-title">Davranış (salt okunur)</p>
-    <div class="warn" id="cwarn">Bu firmware <b>setUserConfig / setFavs / setSystemConfig</b> yazmalarını <code>-32600</code> ile reddediyor; imzalı UDP (udpSecurityLevel) istiyor. Değerler yalnız okunur.</div>
+    <p class="card-title">Behaviour (read only)</p>
+    <div class="warn" id="cwarn">This firmware rejects <b>setUserConfig / setFavs / setSystemConfig</b> writes with <code>-32600</code>; it requires signed UDP (udpSecurityLevel). The values are read only.</div>
     <label class="field">Fade-in <span class="v" id="fadeinv">–</span></label>
     <input type="range" id="fadein" min="0" max="2000" step="50" value="750" disabled>
     <label class="field">Fade-out <span class="v" id="fadeoutv">–</span></label>
     <input type="range" id="fadeout" min="0" max="2000" step="50" value="750" disabled>
-    <label class="field">Varsayılan parlaklık <span class="v" id="dftdimv">–</span></label>
+    <label class="field">Default brightness <span class="v" id="dftdimv">–</span></label>
     <input type="range" id="dftdim" min="10" max="100" step="1" value="100" disabled>
   </div>
 </div>
 
 <nav class="nav">
-  <button data-t="control" class="act"><span class="pill"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7Zm-3 19h6v1a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-1Z"/></svg></span>Kontrol</button>
-  <button data-t="scene"><span class="pill"><svg viewBox="0 0 24 24"><path d="m12 2 2.2 5.6L20 9.8l-4.6 3.4L16.4 20 12 16.8 7.6 20l1-6.8L4 9.8l5.8-2.2L12 2Z"/></svg></span>Sahne</button>
-  <button data-t="sched"><span class="pill"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 5a1 1 0 0 1 1 1v5.6l3.6 2.1a1 1 0 1 1-1 1.7l-4.1-2.4A1 1 0 0 1 11 14V8a1 1 0 0 1 1-1Z"/></svg></span>Zamanla</button>
-  <button data-t="info"><span class="pill"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 15h-2v-6h2v6Zm0-8h-2V7h2v2Z"/></svg></span>Bilgi</button>
+  <button data-t="control" class="act"><span class="pill"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7Zm-3 19h6v1a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-1Z"/></svg></span>Control</button>
+  <button data-t="scene"><span class="pill"><svg viewBox="0 0 24 24"><path d="m12 2 2.2 5.6L20 9.8l-4.6 3.4L16.4 20 12 16.8 7.6 20l1-6.8L4 9.8l5.8-2.2L12 2Z"/></svg></span>Scenes</button>
+  <button data-t="sched"><span class="pill"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 5a1 1 0 0 1 1 1v5.6l3.6 2.1a1 1 0 1 1-1 1.7l-4.1-2.4A1 1 0 0 1 11 14V8a1 1 0 0 1 1-1Z"/></svg></span>Schedule</button>
+  <button data-t="info"><span class="pill"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 15h-2v-6h2v6Zm0-8h-2V7h2v2Z"/></svg></span>Info</button>
 </nav>
 
 <script>
@@ -334,7 +334,7 @@ if(TOK){localStorage.setItem('wiztok',TOK);if(location.search)history.replaceSta
 async function j(u,o={}){
   const h={...(o.headers||{})};if(TOK)h['X-Token']=TOK;
   const r=await fetch(u,{credentials:'same-origin',...o,headers:h});
-  if(r.status===401){const t=prompt('Token gerekli:');if(t){localStorage.setItem('wiztok',t.trim());location.reload()}throw new Error('auth')}
+  if(r.status===401){const t=prompt('Token required:');if(t){localStorage.setItem('wiztok',t.trim());location.reload()}throw new Error('auth')}
   if(!r.ok)throw new Error(r.status);
   return r.json();
 }
@@ -348,7 +348,7 @@ function targets(){return sel.size?[...sel]:[cur].filter(Boolean)}
 async function loadDevs(){
   try{
     const r=await j('/api/devices');devs=r.devices;scenes=r.scenes;dyn=r.dynamic;
-    if(!devs.length){$('#chips').innerHTML='<span class="empty">ampul aranıyor…</span>';
+    if(!devs.length){$('#chips').innerHTML='<span class="empty">looking for lamps…</span>';
       clearTimeout(window._rt);window._rt=setTimeout(loadDevs,2500);return}
     if(!cur)cur=devs[0].ip;
     if(!sel.size)sel.add(cur);
@@ -367,14 +367,14 @@ function render(d){
   const dv=devs.find(x=>x.ip===cur)||{};
   $('#iplabel').textContent=dv.name?d.ip:'';
   if(!d){$('#up').className='status';$('#ring').className='ring';$('#heroState').textContent='—';
-    $('#heroMeta').textContent='erişilemiyor';return}
+    $('#heroMeta').textContent='unreachable';return}
   $('#up').className='status'+(d.online?' on':'');
   $('#name').textContent=dv.name||'WiZ';
   const on=!!d.state;
   $('#ring').className='ring'+(on?' on':'');
-  $('#heroState').textContent=on?'Açık':'Kapalı';
+  $('#heroState').textContent=on?'On':'Off';
   const parts=[];
-  if(d.sceneId)parts.push('sahne '+d.sceneId+(scenes.find(x=>x[0]===d.sceneId)?' · '+scenes.find(x=>x[0]===d.sceneId)[1]:''));
+  if(d.sceneId)parts.push('scene '+d.sceneId+(scenes.find(x=>x[0]===d.sceneId)?' · '+scenes.find(x=>x[0]===d.sceneId)[1]:''));
   if(d.temp!=null)parts.push(d.temp+'K');
   if(d.r!=null&&d.temp==null)parts.push(`rgb ${d.r},${d.g},${d.b}`);
   if(d.rssi!=null)parts.push(d.rssi+' dBm');
@@ -408,10 +408,10 @@ async function loadInfo(){
     info=await j('/api/info?ip='+cur);
     const g=k=>info[k]||{};
     const s=g('getSystemConfig'),m=g('getModelConfig'),u=g('getUserConfig'),p=g('getPilot'),pw=g('getPower');
-    const rows=[['IP',cur],['MAC',s.mac],['Modül',s.moduleName],['Firmware',s.fwVersion],
-      ['Home / Room',(s.homeId??'-')+' / '+(s.roomId??'-')],['Bölge',s.rgn],['RSSI',(p.rssi??'-')+' dBm'],
-      ['Güç',pw.power!=null?pw.power+' (0-100)':'desteklenmiyor'],
-      ['lightType',m.lightType],['Gradient',m.hasGradient?'var':'yok'],
+    const rows=[['IP',cur],['MAC',s.mac],['Module',s.moduleName],['Firmware',s.fwVersion],
+      ['Home / Room',(s.homeId??'-')+' / '+(s.roomId??'-')],['Region',s.rgn],['RSSI',(p.rssi??'-')+' dBm'],
+      ['Power',pw.power!=null?pw.power+' (0-100)':'not supported'],
+      ['lightType',m.lightType],['Gradient',m.hasGradient?'yes':'no'],
       ['CCT',(m.cctRange||[]).join(' / ')],['opMode',u.opMode],['po',String(u.po)]];
     $('#infotab').innerHTML=rows.map(([k,v])=>`<div class="k">${k}</div><div class="v">${v??'-'}</div>`).join('');
     if(u.fadeIn!=null){$('#fadein').value=u.fadeIn;$('#fadeinv').textContent=u.fadeIn+' ms';fill($('#fadein'))}
@@ -420,7 +420,7 @@ async function loadInfo(){
     const f=g('getFavs');
     if(f&&f.favs&&f.favs.length){
       $('#favs').innerHTML=f.favs.map((row,i)=>`<button class="tile" data-fav="${i}">
-        ${sw(row[0])}${scenes.find(s=>s[0]===row[0])?.[1]||('Sahne '+row[0])}</button>`).join('');
+        ${sw(row[0])}${scenes.find(s=>s[0]===row[0])?.[1]||('Scene '+row[0])}</button>`).join('');
       $('#favsEmpty').classList.add('hidden');
     }else{$('#favs').innerHTML='';$('#favsEmpty').classList.remove('hidden')}
   }catch(e){}
@@ -428,12 +428,12 @@ async function loadInfo(){
 async function loadSched(){
   try{
     const r=await j('/api/schedules');sched=r.schedules;
-    if(!sched.length){$('#schlist').innerHTML='<div class="empty">Kayıt yok</div>';return}
+    if(!sched.length){$('#schlist').innerHTML='<div class="empty">No schedules</div>';return}
     $('#schlist').innerHTML=sched.map((s,i)=>{
-      const dn=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
-      const days=(s.days&&s.days.length)?s.days.map(d=>dn[d]).join(' '):'her gün';
+      const dn=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+      const days=(s.days&&s.days.length)?s.days.map(d=>dn[d]).join(' '):'every day';
       return `<div class="item"><div class="lead">⏱</div>
-        <div><div class="t1">${s.at}</div><div class="t2">${days} · ${s.act||'özel'}</div></div>
+        <div><div class="t1">${s.at}</div><div class="t2">${days} · ${s.act||'custom'}</div></div>
         <div class="end"><button class="icon-btn" data-del="${i}">
           <svg viewBox="0 0 24 24"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12ZM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4Z"/></svg>
         </button></div></div>`;
@@ -475,16 +475,16 @@ const ACTS={on:{state:true,dimming:100},off:{state:false},night:{state:true,dimm
   $('#rescan').onclick=async()=>{$('#rescan').style.transform='rotate(360deg)';setTimeout(()=>$('#rescan').style.transform='',600);
     await j('/api/rescan');await loadDevs();poll()};
 
-  const DN=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];const dsel=new Set();
+  const DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];const dsel=new Set();
   $('#days').innerHTML=DN.map((d,i)=>`<button class="day" data-day="${i}">${d}</button>`).join('');
   $('#days').onclick=e=>{const b=e.target.closest('[data-day]');if(!b)return;const d=+b.dataset.day;
     dsel.has(d)?dsel.delete(d):dsel.add(d);b.classList.toggle('act');
-    $('#daysv').textContent=dsel.size?[...dsel].sort().map(x=>DN[x]).join(' '):'her gün'};
+    $('#daysv').textContent=dsel.size?[...dsel].sort().map(x=>DN[x]).join(' '):'every day'};
   $('#s-add').onclick=async()=>{
     const a=$('#s-act').value;
     sched.push({at:$('#s-at').value,act:a,params:ACTS[a]||{state:true},days:[...dsel].sort(),ips:targets(),enabled:true});
-    $('#s-add').textContent='Eklendi ✓';
-    setTimeout(()=>$('#s-add').textContent='Zamanlama ekle',1200);
+    $('#s-add').textContent='Added ✓';
+    setTimeout(()=>$('#s-add').textContent='Add schedule',1200);
     await j('/api/schedules',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({schedules:sched})});
     loadSched()};
 
